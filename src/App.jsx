@@ -1,101 +1,27 @@
-import { useState } from "react";
-import { getDatabase, ref, set } from "firebase/database";
-import { app } from "./firebase";
-import "./App.css";
-
-const db = getDatabase(app);
+import { useNavigate } from "react-router-dom";
 
 function App() {
-  const [formData, setFormData] = useState({
-    email: "",
-    username: "",
-    age: "",
-    dob: "",
-  });
-
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
-  };
-
-  const putData = (e) => {
-    e.preventDefault();
-
-    set(ref(db, "users/" + formData.username), {
-      email: formData.email,
-      username: formData.username,
-      age: formData.age,
-      dob: formData.dob,
-    });
-
-    alert("Data saved successfully!");
-
-    setFormData({
-      email: "",
-      username: "",
-      age: "",
-      dob: "",
-    });
-  };
+  const navigate = useNavigate();
 
   return (
-    <div className="container">
-      <div className="form-card">
-        <h1>Firebase User Form</h1>
-        <p>Fill your details and save them</p>
+    <div className="flex flex-col items-center justify-center min-h-screen gap-6 bg-gray-100">
+      <h1 className="text-3xl font-bold">Welcome</h1>
+      <p className="text-gray-600">Choose an option to continue</p>
 
-        <form onSubmit={putData}>
-          <div className="input-group">
-            <label>Email</label>
-            <input
-              type="email"
-              name="email"
-              placeholder="Enter your email"
-              value={formData.email}
-              onChange={handleChange}
-              required
-            />
-          </div>
+      <div className="flex gap-4">
+        <button
+          onClick={() => navigate("/signin")}
+          className="px-6 py-2 bg-blue-500 text-white rounded-lg shadow-md"
+        >
+          Sign In
+        </button>
 
-          <div className="input-group">
-            <label>Username</label>
-            <input
-              type="text"
-              name="username"
-              placeholder="Enter username"
-              value={formData.username}
-              onChange={handleChange}
-              required
-            />
-          </div>
-
-          <div className="input-group">
-            <label>Age</label>
-            <input
-              type="number"
-              name="age"
-              placeholder="Enter age"
-              value={formData.age}
-              onChange={handleChange}
-              required
-            />
-          </div>
-
-          <div className="input-group">
-            <label>Date of Birth</label>
-            <input
-              type="date"
-              name="dob"
-              value={formData.dob}
-              onChange={handleChange}
-              required
-            />
-          </div>
-
-          <button type="submit">Save Data</button>
-        </form>
+        <button
+          onClick={() => navigate("/signup")}
+          className="px-6 py-2 bg-green-500 text-white rounded-lg shadow-md"
+        >
+          Sign Up
+        </button>
       </div>
     </div>
   );
